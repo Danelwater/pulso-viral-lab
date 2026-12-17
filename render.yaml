@@ -40,7 +40,6 @@ services:
     name: pulso-worker
     runtime: docker
     dockerfilePath: ./backend/Dockerfile
-    startCommand: celery -A app.worker worker --loglevel=info
     envVars:
       - key: DATABASE_URL
         fromDatabase:
@@ -52,9 +51,7 @@ services:
           name: pulso-redis
           property: connectionString
       - key: SECRET_KEY
-        fromService:
-          name: pulso-backend
-          property: envVars.SECRET_KEY
+        generateValue: true
     autoDeploy: true
 
   # Celery Beat
@@ -62,7 +59,6 @@ services:
     name: pulso-beat
     runtime: docker
     dockerfilePath: ./backend/Dockerfile
-    startCommand: celery -A app.worker beat --loglevel=info
     envVars:
       - key: DATABASE_URL
         fromDatabase:
@@ -73,6 +69,8 @@ services:
           type: redis
           name: pulso-redis
           property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
     autoDeploy: true
 
   # Redis
@@ -80,6 +78,7 @@ services:
     name: pulso-redis
     plan: free
     maxmemoryPolicy: allkeys-lru
+    ipAllowList: []
 
 databases:
   - name: pulso-db
