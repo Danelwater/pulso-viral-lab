@@ -1,4 +1,5 @@
 services:
+  # Backend API
   - type: web
     name: pulso-backend
     runtime: docker
@@ -22,6 +23,7 @@ services:
     healthCheckPath: /health
     autoDeploy: true
 
+  # Frontend
   - type: web
     name: pulso-frontend
     runtime: static
@@ -33,6 +35,7 @@ services:
         destination: https://pulso-backend.onrender.com/api/*
     autoDeploy: true
 
+  # Celery Worker
   - type: worker
     name: pulso-worker
     runtime: docker
@@ -54,6 +57,7 @@ services:
           property: envVars.SECRET_KEY
     autoDeploy: true
 
+  # Celery Beat
   - type: worker
     name: pulso-beat
     runtime: docker
@@ -71,14 +75,14 @@ services:
           property: connectionString
     autoDeploy: true
 
+  # Redis
+  - type: redis
+    name: pulso-redis
+    plan: free
+    maxmemoryPolicy: allkeys-lru
+
 databases:
   - name: pulso-db
     databaseName: pulso
     user: pulso
     plan: free
-
-services:
-  - type: redis
-    name: pulso-redis
-    plan: free
-    maxmemoryPolicy: allkeys-lru
