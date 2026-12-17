@@ -1,0 +1,287 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-sans: 'Inter', system-ui, sans-serif;
+  }
+  
+  * {
+    @apply border-pulso-border;
+  }
+  
+  html {
+    @apply scroll-smooth;
+  }
+  
+  body {
+    @apply bg-pulso-bg text-pulso-textPrimary font-sans antialiased;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+  
+  ::selection {
+    @apply bg-pulso-lime/30 text-pulso-textPrimary;
+  }
+  
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    @apply w-2 h-2;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-pulso-bgSecondary;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-pulso-borderLight rounded-full;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-pulso-textMuted;
+  }
+}
+
+@layer components {
+  /* Buttons */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-medium text-sm transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-pulso-bg disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  
+  .btn-primary {
+    @apply btn bg-pulso-lime text-pulso-bg hover:bg-pulso-limeHover focus-visible:ring-pulso-lime shadow-glow-lime;
+  }
+  
+  .btn-secondary {
+    @apply btn bg-pulso-bgCard text-pulso-textPrimary border border-pulso-border hover:bg-pulso-bgSecondary focus-visible:ring-pulso-border;
+  }
+  
+  .btn-violet {
+    @apply btn bg-pulso-violet text-white hover:bg-pulso-violetHover focus-visible:ring-pulso-violet shadow-glow-violet;
+  }
+  
+  .btn-ghost {
+    @apply btn bg-transparent text-pulso-textSecondary hover:text-pulso-textPrimary hover:bg-pulso-bgCard focus-visible:ring-pulso-border;
+  }
+  
+  .btn-danger {
+    @apply btn bg-pulso-error/20 text-pulso-error border border-pulso-error/30 hover:bg-pulso-error/30 focus-visible:ring-pulso-error;
+  }
+  
+  .btn-icon {
+    @apply btn p-2;
+  }
+  
+  /* Cards */
+  .card {
+    @apply bg-pulso-bgCard border border-pulso-border rounded-2xl overflow-hidden transition-all duration-300;
+  }
+  
+  .card-hover {
+    @apply card hover:border-pulso-borderLight hover:shadow-card-hover;
+  }
+  
+  .card-interactive {
+    @apply card-hover cursor-pointer;
+  }
+  
+  /* Inputs */
+  .input {
+    @apply w-full px-4 py-3 bg-pulso-bgSecondary border border-pulso-border rounded-xl text-pulso-textPrimary placeholder-pulso-textMuted transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-pulso-lime/50 focus:border-pulso-lime disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  
+  .input-error {
+    @apply border-pulso-error focus:ring-pulso-error/50 focus:border-pulso-error;
+  }
+  
+  .label {
+    @apply block text-sm font-medium text-pulso-textSecondary mb-1.5;
+  }
+  
+  /* Video Upload Specific */
+  .dropzone {
+    @apply relative border-2 border-dashed border-pulso-border rounded-2xl p-8 text-center transition-all duration-300;
+  }
+  
+  .dropzone-active {
+    @apply border-pulso-lime bg-pulso-lime/5;
+  }
+  
+  .dropzone-error {
+    @apply border-pulso-error bg-pulso-error/5;
+  }
+  
+  .file-input {
+    @apply absolute inset-0 w-full h-full opacity-0 cursor-pointer;
+  }
+  
+  /* Video Preview */
+  .video-preview {
+    @apply relative rounded-xl overflow-hidden bg-pulso-bgSecondary;
+  }
+  
+  .video-preview video {
+    @apply w-full h-full object-cover;
+  }
+  
+  /* Status Badges */
+  .badge {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium;
+  }
+  
+  .badge-success {
+    @apply badge bg-pulso-success/20 text-pulso-success;
+  }
+  
+  .badge-warning {
+    @apply badge bg-pulso-warning/20 text-pulso-warning;
+  }
+  
+  .badge-error {
+    @apply badge bg-pulso-error/20 text-pulso-error;
+  }
+  
+  .badge-info {
+    @apply badge bg-pulso-info/20 text-pulso-info;
+  }
+  
+  .badge-lime {
+    @apply badge bg-pulso-lime/20 text-pulso-lime;
+  }
+  
+  .badge-violet {
+    @apply badge bg-pulso-violet/20 text-pulso-violet;
+  }
+  
+  /* Score Circles */
+  .score-circle {
+    @apply relative flex items-center justify-center rounded-full transition-all duration-500;
+  }
+  
+  /* Loading States */
+  .skeleton {
+    @apply animate-pulse bg-pulso-bgSecondary rounded;
+  }
+  
+  .shimmer {
+    @apply relative overflow-hidden;
+  }
+  
+  .shimmer::after {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent animate-shimmer;
+  }
+  
+  /* Progress Bar */
+  .progress-bar {
+    @apply h-2 bg-pulso-bgSecondary rounded-full overflow-hidden;
+  }
+  
+  .progress-fill {
+    @apply h-full bg-gradient-to-r from-pulso-lime to-pulso-violet rounded-full transition-all duration-500 ease-out;
+  }
+  
+  /* Tooltips */
+  .tooltip {
+    @apply absolute z-50 px-3 py-2 bg-pulso-bgCard border border-pulso-border rounded-lg text-sm text-pulso-textSecondary shadow-card opacity-0 invisible transition-all duration-200;
+  }
+  
+  .tooltip-show {
+    @apply opacity-100 visible;
+  }
+  
+  /* Layout */
+  .container-main {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  
+  .section {
+    @apply py-12 sm:py-16 lg:py-20;
+  }
+  
+  /* Glass Effect */
+  .glass {
+    @apply bg-pulso-bgCard/80 backdrop-blur-xl border border-pulso-border/50;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .animate-in {
+    animation: fadeIn 0.3s ease-out, slideUp 0.4s ease-out;
+  }
+  
+  .focus-ring {
+    @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-pulso-lime focus-visible:ring-offset-2 focus-visible:ring-offset-pulso-bg;
+  }
+}
+
+/* Video Upload States */
+.upload-state-empty {
+  @apply dropzone;
+}
+
+.upload-state-selecting {
+  @apply dropzone dropzone-active animate-pulse-soft;
+}
+
+.upload-state-selected {
+  @apply dropzone border-pulso-lime/50 bg-pulso-lime/5;
+}
+
+.upload-state-ready {
+  @apply dropzone border-pulso-success/50 bg-pulso-success/5;
+}
+
+.upload-state-analyzing {
+  @apply dropzone border-pulso-violet/50 bg-pulso-violet/5 animate-pulse-soft;
+}
+
+.upload-state-complete {
+  @apply dropzone border-pulso-success bg-pulso-success/10;
+}
+
+.upload-state-error {
+  @apply dropzone dropzone-error;
+}
+
+/* Mobile Optimizations */
+@media (max-width: 640px) {
+  .btn {
+    @apply px-4 py-2.5 text-sm;
+  }
+  
+  .card {
+    @apply rounded-xl;
+  }
+  
+  .dropzone {
+    @apply p-6;
+  }
+}
+
+/* iOS Safari Specific Fixes */
+@supports (-webkit-touch-callout: none) {
+  .file-input {
+    @apply cursor-pointer;
+  }
+  
+  /* Prevent zoom on input focus */
+  .input {
+    @apply text-base;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

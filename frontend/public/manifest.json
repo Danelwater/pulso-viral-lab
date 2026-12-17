@@ -1,0 +1,36 @@
+{
+  "name": "PULSO — Viral Lab",
+  "short_name": "PULSO",
+  "description": "Análisis y predicción de viralidad de vídeos cortos para TikTok, Reels y Shorts",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0f1a",
+  "theme_color": "#0a0f1a",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["productivity", "photo", "video"],
+  "screenshots": [],
+  "shortcuts": [
+    {
+      "name": "Analizar vídeo",
+      "short_name": "Analizar",
+      "description": "Subir y analizar un nuevo vídeo",
+      "url": "/",
+      "icons": [{ "src": "/favicon.svg", "sizes": "192x192" }]
+    },
+    {
+      "name": "Historial",
+      "short_name": "Historial",
+      "description": "Ver análisis anteriores",
+      "url": "/history",
+      "icons": [{ "src": "/favicon.svg", "sizes": "192x192" }]
+    }
+  ]
+}
