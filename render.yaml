@@ -1,0 +1,84 @@
+services:
+  - type: web
+    name: pulso-backend
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: pulso-db
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          type: redis
+          name: pulso-redis
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ENVIRONMENT
+        value: production
+      - key: NVIDIA_API_KEY
+        sync: false
+    healthCheckPath: /health
+    autoDeploy: true
+
+  - type: web
+    name: pulso-frontend
+    runtime: static
+    buildCommand: cd frontend && npm ci && npm run build
+    staticPublishPath: ./frontend/dist
+    routes:
+      - type: rewrite
+        source: /api/*
+        destination: https://pulso-backend.onrender.com/api/*
+    autoDeploy: true
+
+  - type: worker
+    name: pulso-worker
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    startCommand: celery -A app.worker worker --loglevel=info
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: pulso-db
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          type: redis
+          name: pulso-redis
+          property: connectionString
+      - key: SECRET_KEY
+        fromService:
+          name: pulso-backend
+          property: envVars.SECRET_KEY
+    autoDeploy: true
+
+  - type: worker
+    name: pulso-beat
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    startCommand: celery -A app.worker beat --loglevel=info
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: pulso-db
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          type: redis
+          name: pulso-redis
+          property: connectionString
+    autoDeploy: true
+
+databases:
+  - name: pulso-db
+    databaseName: pulso
+    user: pulso
+    plan: free
+
+services:
+  - type: redis
+    name: pulso-redis
+    plan: free
+    maxmemoryPolicy: allkeys-lru
